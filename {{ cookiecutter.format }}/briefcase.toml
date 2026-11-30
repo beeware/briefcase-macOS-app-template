@@ -33,8 +33,8 @@ runtime_path = "Python.xcframework/macos-arm64_x86_64/Python.framework"
 }.get(cookiecutter.python_version|py_tag, "") }}
 
 stub_binary_revision = "18"
-{% if cookiecutter.use_framework -%}
-    {% if cookiecutter.console_app -%}
+{%- if cookiecutter.use_framework %}
+    {%- if cookiecutter.console_app %}
 {{ {
     "3.11": 'stub_binary_hash = "sha256:9db888515f55325af6baaae44b6e484946b597ea01b1b13ec2dd90a856f7d056"',
     "3.12": 'stub_binary_hash = "sha256:63c5daf3a3da44d427a9d1f17ec80ea315b191db2d8d8b214827b019467cae7a"',
@@ -43,7 +43,7 @@ stub_binary_revision = "18"
     "3.15": 'stub_binary_hash = "sha256:80eeffc44205070bd05a3d31caf7d42bef491bff136aad214e231a9439b1a1d2"',
     "3.16": 'stub_binary_hash = "sha256:9a9f0e4e9b4be87df9e404e16082d1e2736ba106ae4a9a5d6d3aedb8df0d253c"',
 }.get(cookiecutter.python_version|py_tag, "") }}
-    {% else -%}
+    {%- else %}
 {{ {
     "3.11": 'stub_binary_hash = "sha256:814573cffb452421c8055ca25de07ed9ba5cfe15a2f2c7c494d772a59a303333"',
     "3.12": 'stub_binary_hash = "sha256:7ca8fe39b6dad12a03d49964b86b3c74658513b50ee42281e8d684a57a303e0f"',
@@ -52,37 +52,48 @@ stub_binary_revision = "18"
     "3.15": 'stub_binary_hash = "sha256:4745d83adef3b55cceb81de23f74af0a9d6182ce849bba1c8340c6c63da9a027"',
     "3.16": 'stub_binary_hash = "sha256:d3c8d46eef82f155878d64ea9aa3823650246e3ec234668df0745fb651cd8dab"',
 }.get(cookiecutter.python_version|py_tag, "") }}
-    {% endif -%}
-{% else -%}
-    {% if cookiecutter.console_app %}
+    {%- endif %}
+{%- else %}
+    {%- if cookiecutter.console_app %}
 {{ {
     "3.11": 'stub_binary_hash = "sha256:eae25c275ec0f9a341add9c0b74dbc4730608118def884c2f73a19e288a41f5b"',
     "3.12": 'stub_binary_hash = "sha256:aa26bb46263c4b2990f5a87f1aa2f8ec66f65b64a257dcae03907767350717f0"',
     "3.13": 'stub_binary_hash = "sha256:09818e4b61e1c9b640a51b4f415229ec9dda5cefc4954e784ac3ed830088b696"',
     "3.14": 'stub_binary_hash = "sha256:8d8758daa42df5b8ce11c9a0a24b72236ffa592ab2a3b43fe6402da042bf5148"',
 }.get(cookiecutter.python_version|py_tag, "") }}
-    {% else %}
+    {%- else %}
 {{ {
     "3.11": 'stub_binary_hash = "sha256:8260f27fd38565790c2eb03fe94f0560833164aca1d5c9321fd6a4a9051587ee"',
     "3.12": 'stub_binary_hash = "sha256:9521b5e48de56c842cfb4826b607ea93ee7cf0416fa057db67974db4dff5f50b"',
     "3.13": 'stub_binary_hash = "sha256:769412130255d30d651f5a24aae5d03f4581820b66619b361bc4e950f41b26e4"',
     "3.14": 'stub_binary_hash = "sha256:963c93e8a25d11763d4801878cfbadc09956b66118ad2372b0da60f9c65ce6f4"',
 }.get(cookiecutter.python_version|py_tag, "") }}
-    {% endif -%}
-{% endif -%}
+    {%- endif %}
+{%- endif %}
 
 cleanup_paths = [
-{% if cookiecutter.use_framework -%}
-    "support/Python.xcframework/**/Headers",
-    "support/Python.xcframework/**/include",
-    "support/Python.xcframework/**/python*/config-*-darwin",
-    "support/Python.xcframework/**/pkgconfig",
-    {% if not cookiecutter.allow_subprocesses -%}
-    "support/Python.xcframework/**/Python.framework/Versions/3.*/bin",
-    "support/Python.xcframework/**/Python.framework/Versions/3.*/Resources/Python.app",
-    {% endif -%}
-{% else -%}
-{% endif -%}
+{%- if cookiecutter.use_framework %}
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Frameworks/Python.framework/**/Headers",
+    {%- if not cookiecutter.allow_subprocesses %}
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Frameworks/Python.framework/Versions/3.*/bin",
+    {%- endif %}
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Frameworks/Python.framework/Versions/3.*/include",
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Frameworks/Python.framework/Versions/3.*/lib/pkgconfig",
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Frameworks/Python.framework/Versions/3.*/lib/python*/config-*-darwin",
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Frameworks/Python.framework/Versions/3.*/Resources/Python.app",
+{%- else %}
+    {%- if not cookiecutter.allow_subprocesses %}
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Resources/python/bin",
+    {%- endif %}
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Resources/python/conda-meta",
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Resources/python/etc",
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Resources/python/include",
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Resources/python/man",
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Resources/python/lib/cmake",
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Resources/python/lib/**/*.a",
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Resources/python/lib/**/python*/config-*-darwin",
+    "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Resources/python/share",
+{%- endif %}
 ]
 icon = "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Resources/{{ cookiecutter.app_name }}.icns"
 {% for extension, doctype in cookiecutter.document_types.items() -%}
