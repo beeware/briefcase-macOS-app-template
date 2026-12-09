@@ -16,19 +16,19 @@ support_path = "{{ cookiecutter.formal_name|escape_toml }}.app/Contents/Resource
 runtime_path = "Python.xcframework/macos-arm64_x86_64/Python.framework"
 
 {{ {
-    "3.11": 'support_revision = "13"',
-    "3.12": 'support_revision = "13"',
-    "3.13": 'support_revision = "18"',
-    "3.14": 'support_revision = "14"',
-    "3.15": 'support_revision = "3"',
+    "3.11": 'support_revision = "14"',
+    "3.12": 'support_revision = "14"',
+    "3.13": 'support_revision = "19"',
+    "3.14": 'support_revision = "15"',
+    "3.15": 'support_revision = "4"',
     "3.16": 'support_revision = "0a2"',
 }.get(cookiecutter.python_version|py_tag, "") }}
 {{ {
-    "3.11": 'support_package_hash = "sha256:45a5b71b76b76692a6ebec0bc5735dd816ddf7aea65c180956682082013f3d0b"',
-    "3.12": 'support_package_hash = "sha256:7e57c65d402161be2e85705bf07b9d7d737ab6df0baf9ca4326b7bb51812a5be"',
-    "3.13": 'support_package_hash = "sha256:61971e9dc3258c76033ef800412989ec92e14cf0653f2a19e006d167d5a1436c"',
-    "3.14": 'support_package_hash = "sha256:4475ee12ea9e4bcba8bc2a74c9ab9c179bb240bb84d46eb4523dbc05c7d00d72"',
-    "3.15": 'support_package_hash = "sha256:9e055c5f977f7e6195ba78acab38982e738dc0fd02102ad5051f5d3168ae1a8d"',
+    "3.11": 'support_package_hash = "sha256:e9652e3d7813d157ea40b0961c8aa3133cb1bb00d246e342c58da53649b8e26b"',
+    "3.12": 'support_package_hash = "sha256:4fd6766b1d3ae22c9f5ee92b1b22200e142b4f718675d9ed51f9bd46c847bda7"',
+    "3.13": 'support_package_hash = "sha256:46b5089960774ade0d027a6be2c6357af2fd3fc9946ffbe66bf68bb252c7fb38"',
+    "3.14": 'support_package_hash = "sha256:76481c0aa433a1758610ea4aec69fc072fa140409d43731b3161a05285083d0a"',
+    "3.15": 'support_package_hash = "sha256:c517415c92d4c9a2f22bce4a1e899c115787a95cb71e11a395da4481f7e3f2b2"',
     "3.16": 'support_package_hash = "sha256:f302e55999a27f05ea0364c2cf87bdf030338783744e8394da9be1df3ef4474d"',
 }.get(cookiecutter.python_version|py_tag, "") }}
 
